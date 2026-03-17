@@ -65,7 +65,7 @@ if _empty:
 
 # Step 1: Generate temp YAML (needed for mlflow.pyfunc.log_model model_config)
 from notebook_utils import build_config_yaml
-config_yaml_path = build_config_yaml(widget_params, path="./agent_config.yaml")
+config_yaml_path = build_config_yaml(widget_params)
 
 # Step 2: Set env var BEFORE any src/ imports (responses_agent.py calls get_config() at load time)
 os.environ["AGENT_CONFIG_FILE"] = config_yaml_path
@@ -415,7 +415,7 @@ input_example = {
 _target = "dev" if ENDPOINT_NAME.endswith("-dev") else "prod"
 os.makedirs("/Workspace/Shared/dbx-unifiedchat/", exist_ok=True)
 mlflow.set_tracking_uri("databricks")
-mlflow.set_experiment(f"/Shared/dbx-unifiedchat/{_target}-traces")
+mlflow.set_experiment(f"/Workspace/Shared/dbx-unifiedchat/{_target}-traces")
 
 # Deploy with MLflow
 with mlflow.start_run():

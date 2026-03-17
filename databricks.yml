@@ -26,7 +26,7 @@ variables:
   # ---- Unity Catalog ----
   catalog_name:
     description: Unity Catalog catalog name
-    default: yyang
+    default: databricks_c3od_poc
   schema_name:
     description: Unity Catalog schema name
     default: multi_agent_genie
@@ -34,12 +34,12 @@ variables:
   # ---- SQL Warehouse ----
   sql_warehouse_id:
     description: SQL Warehouse ID used by Genie spaces and UC functions
-    default: a4ed2ccbda385db9
+    default: cca0b29ed7524730
 
   # ---- Genie Space IDs (comma-separated string) ----
   genie_space_ids:
     description: Comma-separated Genie space IDs
-    default: "01f106e1239d14b28d6ab46f9c15e540,01f106e121e7173d8cf84bb80e842d6c,01f106e120b718e084598e92dcf14d4e"
+    default: "01f072dbd668159d99934dfd3b17f544,01f08f4d1f5f172ea825ec8c9a3c6064,01f073c5476313fe8f51966e3ce85bd7,01f07795f6981dc4a99d62c9fc7c2caa,01f08a9fd9ca125a986d01c1a7a5b2fe"
 
   # ---- Volume / table names (short names — FQ derived at runtime) ----
   volume_name:
@@ -132,12 +132,10 @@ targets:
     mode: development
     default: true
     workspace:
-      host: https://fevm-serverless-dbx-unifiedchat-dev.cloud.databricks.com/
+      host: https://adb-3313277981081275.15.azuredatabricks.net/
     variables:
-      catalog_name: serverless_dbx_unifiedchat_dev_catalog
+      catalog_name: databricks_c3od_poc
       schema_name: multi_agent_genie
-      sql_warehouse_id: 78ad038820b88d95
-      genie_space_ids: "01f11b27d1121e2bb00d6ecd846b1988,01f11b27d23a1ab195fa7ba8efc06d13,01f11b27d3ea149694cf608c3d278673"
       model_name: super_agent_hybrid
       endpoint_name: multi-agent-genie-endpoint-dev
 
@@ -148,7 +146,6 @@ targets:
       catalog_name: serverless_dbx_unifiedchat_catalog
       schema_name: multi_agent_genie
       sql_warehouse_id: a4ed2ccbda385db9
-      genie_space_ids: "01f106e1239d14b28d6ab46f9c15e540,01f106e121e7173d8cf84bb80e842d6c,01f106e120b718e084598e92dcf14d4e"
       model_name: super_agent_hybrid
       endpoint_name: multi-agent-genie-endpoint
 
